@@ -1,0 +1,21 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets — never commit API keys
+.env
+
+# AURA generated artifacts (regenerable from documents/ via ingest.py)
+research_agent/index/
+research_agent/reports/
+
+# User-supplied source documents (don't redistribute third-party PDFs;
+# keep the sample .md so RAG still has something to index)
+research_agent/documents/*.pdf

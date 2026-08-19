@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA — Autonomous Research Agent</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">AURA</span>
+      <span class="tagline">Autonomous Understanding &amp; Research Agent</span>
+    </div>
+    <div class="meta">4 agents &middot; RAG &middot; Gemini</div>
+  </header>
+
+  <main class="wrap">
+    <section class="ask">
+      <label for="q">Ask AURA a research question</label>
+      <div class="ask-row">
+        <input id="q" type="text"
+               placeholder="e.g. Are EVs actually reducing India's carbon emissions?"
+               autocomplete="off" />
+        <button id="go">Research</button>
+      </div>
+      <div class="examples">
+        <button class="chip">Are EVs actually cutting India's carbon emissions?</button>
+        <button class="chip">Summarize the mobile-learning study in my documents</button>
+        <button class="chip">India's renewable energy capacity growth 2020–2025</button>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="panel activity-panel">
+        <h2>Agent Activity</h2>
+        <ol id="activity" class="activity"></ol>
+      </section>
+
+      <section class="panel report-panel">
+        <h2>Research Report</h2>
+        <div id="report" class="report">
+          <p class="empty">Your structured report will appear here.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
