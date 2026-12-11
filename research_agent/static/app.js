@@ -27,6 +27,18 @@ function addStage(label, activity) {
   $activity.scrollTop = $activity.scrollHeight;
 }
 
+// Sources come from model output (and, through it, from web pages), so only
+// http(s) URLs become links; anything else (javascript:, data:, ...) is shown
+// as plain text rather than as a clickable href.
+function safeHref(s) {
+  try {
+    const u = new URL(String(s));
+    return u.protocol === "http:" || u.protocol === "https:" ? u.href : null;
+  } catch {
+    return null;
+  }
+}
+
 function list(items) {
   if (!items || !items.length) return "";
   return "<ul>" + items.map((i) => `<li>${esc(i)}</li>`).join("") + "</ul>";
@@ -54,7 +66,12 @@ function renderReport(r) {
 
   if (r.sources?.length) {
     html += `<h3>Sources</h3><ul class="sources">` +
-      r.sources.map((s) => `<li><a href="${esc(s)}" target="_blank" rel="noopener">${esc(s)}</a></li>`).join("") +
+      r.sources.map((s) => {
+        const href = safeHref(s);
+        return href
+          ? `<li><a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(s)}</a></li>`
+          : `<li>${esc(s)}</li>`;
+      }).join("") +
       `</ul>`;
   }
   $report.innerHTML = html;
