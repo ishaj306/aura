@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: tool tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      # Only what aura.tools imports; the tests never call a model or the network.
+      - name: Install
+        run: pip install langchain-core langchain-text-splitters python-dotenv pytest
+      - name: Tests
+        run: pytest -q
